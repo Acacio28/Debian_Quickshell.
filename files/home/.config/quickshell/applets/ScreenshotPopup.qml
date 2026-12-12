@@ -6,16 +6,18 @@ import "../components"
 import "../services"
 
 // Screenshot action popup: preview + Copy / Save / Delete.
-// Triggered from screenshot.sh via: qs ipc call shot show <file>
+// Triggered from screenshot.sh via: qs ipc call shot popup <file>
 Scope {
     id: root
 
     property bool active: false
     property string path: ""
 
+    signal requestClose()
+
     function dismiss() {
         auto.stop();
-        root.active = false;
+        if (root.active) root.requestClose();
     }
 
     function copy() {
@@ -37,7 +39,9 @@ Scope {
         target: "shot"
         function popup(p: string): void {
             root.path = p;
-            root.active = true;
+            // recreate the window so the entrance animation replays
+            root.active = false;
+            Qt.callLater(() => { root.active = true; });
             auto.restart();
         }
     }
@@ -81,14 +85,30 @@ Scope {
                     border.color: Theme.line
                     border.width: 1.5
 
-                    // Entrance
+                    // Entrance — same feel as Bruteon notification toasts
                     opacity: 0
+                    scale: 0.92
                     transform: Translate { id: slide }
                     Component.onCompleted: entrance.start()
                     ParallelAnimation {
                         id: entrance
-                        NumberAnimation { target: card; property: "opacity"; to: 1; duration: Theme.durFast }
-                        NumberAnimation { target: slide; property: "y"; from: 16; to: 0; duration: Theme.durFast; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: slide; property: "x"; from: 80; to: 0; duration: Theme.durMed; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: card; property: "opacity"; from: 0.0; to: 1.0; duration: Theme.durFast; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: card; property: "scale"; from: 0.92; to: 1.0; duration: Theme.durMed; easing.type: Easing.OutBack; easing.overshoot: 1.12 }
+                    }
+
+                    // Exit — mirror of the entrance
+                    ParallelAnimation {
+                        id: leaving
+                        onFinished: root.active = false
+                        NumberAnimation { target: slide; property: "x"; to: 80; duration: Theme.durFast; easing.type: Easing.InCubic }
+                        NumberAnimation { target: card; property: "opacity"; to: 0.0; duration: Theme.durFast; easing.type: Easing.InCubic }
+                        NumberAnimation { target: card; property: "scale"; to: 0.92; duration: Theme.durFast; easing.type: Easing.InCubic }
+                    }
+
+                    Connections {
+                        target: root
+                        function onRequestClose() { if (!leaving.running) leaving.start(); }
                     }
 
                     ColumnLayout {
