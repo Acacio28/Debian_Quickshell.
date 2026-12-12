@@ -84,7 +84,7 @@ Item {
             PrivacyKey {
                 active: host.rightBatActive
                 compact: host.smoothMusicActive
-                icon: IslandService.batteryIcon(IslandService.battery, false)
+                icon: IslandService.batteryIcon(IslandService.battery, IslandService.plugged)
                 label: IslandService.battery + "%"
                 tint: Theme.rose
                 announce: true

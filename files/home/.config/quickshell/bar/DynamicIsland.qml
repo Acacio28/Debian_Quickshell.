@@ -35,7 +35,7 @@ Item {
     property bool rightScreenshotActive: Settings.islandScreenshots && osd.screenshotActive
     property bool rightModifierActive: Settings.islandLockKeys && osd.modifierActive
     property bool rightCamActive: Settings.islandPrivacy && PrivacyService.cameraActive
-    property bool rightBatActive: Settings.islandBattery && IslandService.batteryLow
+    property bool rightBatActive: Settings.islandBattery && IslandService.battery >= 0
     property bool rightAuthActive: Settings.islandPassword && IslandService.authNeeded
     property bool rightDlActive: Settings.islandDownloads && IslandService.downloading && !rightAuthActive
     property bool rightMicActive: Settings.islandPrivacy && PrivacyService.micActive
