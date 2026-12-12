@@ -1,0 +1,94 @@
+# Bruteon on Debian 13 (trixie) — package list
+# Install: sudo apt install $(grep -vE '^\s*(#|$)' packages/debian.txt | tr '\n' ' ')
+
+# --- Compositor (dari trixie-backports) ---
+# sudo apt install -t trixie-backports:
+quickshell
+hyprpicker
+hypridle
+xdg-desktop-portal-hyprland
+
+# --- Desktop ---
+xdg-desktop-portal-gtk
+xdg-utils
+cliphist
+wl-clipboard
+grim
+slurp
+brightnessctl
+playerctl
+libnotify-bin
+
+# --- Qt6 runtime untuk Quickshell ---
+libqt6core5compat6
+libqt6svg6
+qt6-wayland
+qml6-module-qtquick
+qml6-module-qtquick-window
+qml6-module-qtquick-controls
+qml6-module-qtquick-layouts
+qml6-module-qtquick-templates
+qml6-module-qtquick-effects
+qml6-module-qtquick-dialogs
+qml6-module-qtquick-shapes
+qml6-module-qtmultimedia
+qml6-module-qtqml-workerscript
+
+# --- Terminal / shell ---
+alacritty
+fish
+starship
+fastfetch
+
+# --- Music ---
+mpd
+ncmpcpp
+
+# --- Apps ---
+firefox
+mpv
+thunar
+xfconf
+zenity
+
+# --- Theming ---
+imagemagick
+papirus-icon-theme
+fonts-jetbrains-mono
+fonts-noto-core
+fonts-noto-color-emoji
+
+# --- Tools ---
+neovim
+ripgrep
+fd-find
+tree-sitter-cli
+jq
+curl
+unzip
+ffmpeg
+python3
+
+# --- Login screen ---
+sddm
+
+# =====================================================================
+# TIDAK tersedia di apt — install terpisah:
+#
+# matugen        : curl -sL -o matugen.tar.gz \
+#                    https://github.com/InioX/matugen/releases/download/v4.2.0/matugen-4.2.0-x86_64.tar.gz
+#                  tar xzf matugen.tar.gz && sudo install -m755 matugen /usr/local/bin/matugen
+#
+# awww + daemon  : cargo install --git https://codeberg.org/LGFae/awww --locked awww
+#                  (daemon perlu patch unsafe rustix — lihat README bagian "Building awww-daemon")
+#                  sudo ln -sf ~/.cargo/bin/awww{,-daemon} /usr/local/bin/
+#
+# mpd-mpris      : GOBIN=$HOME/.local/bin go install github.com/natsukagami/mpd-mpris/cmd/...@latest
+#
+# gpu-screen-recorder : flatpak install -y flathub com.dec05eba.gpu_screen_recorder
+#                       (untuk keybind Super+Z rekam layar; wf-recorder juga terpasang sebagai fallback)
+#
+# hyprbars (title bar) : sudo apt install liblua5.4-dev
+#                       lalu: hyprpm add https://github.com/hyprwm/hyprland-plugins
+#                             hyprpm enable hyprbars
+# =====================================================================
