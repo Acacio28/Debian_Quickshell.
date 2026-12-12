@@ -180,6 +180,19 @@ if hl.plugin and hl.plugin.hyprbars then
     })
 end
 
+-- Hyprexpo overview (smaller thumbnails)
+if hl.plugin and hl.plugin.hyprexpo then
+    hl.config({
+        plugin = {
+            hyprexpo = {
+                columns = 4,
+                gaps_in = 30,
+                gaps_out = 30,
+            },
+        },
+    })
+end
+
 -- First run
 hl.on("hyprland.start", function()
     hl.exec_cmd("test -e ~/.local/share/bruteon/pending && " .. (in_vm and "env LIBGL_ALWAYS_SOFTWARE=1 " or "") .. "alacritty -e bash ~/.local/share/bruteon/first_run.sh")
