@@ -129,6 +129,10 @@ hl.bind("SUPER + CTRL + right", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 3
 hl.bind("SUPER + CTRL + up",    hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -30"))
 hl.bind("SUPER + CTRL + down",  hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 30"))
 
+-- Window float (as in Debian_Hyprland_dotfilesv2)
+hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + ALT + SPACE", hl.dsp.exec_cmd("hyprctl dispatch workspaceopt allfloat"))
+
 -- Utilities
 hl.bind("SUPER + S", hl.dsp.exec_cmd("~/.local/bin/screenshot.sh region"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("~/.local/bin/screenshot.sh"))
