@@ -14,3 +14,6 @@ else
     grim "$out"
 fi
 wl-copy --type image/png < "$out"
+
+# Show the Copy / Save / Delete popup (Quickshell)
+qs ipc -p "$HOME/.config/quickshell/shell.qml" call shot popup "$out" >/dev/null 2>&1 || true

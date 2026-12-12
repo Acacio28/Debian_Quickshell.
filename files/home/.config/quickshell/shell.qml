@@ -69,6 +69,7 @@ ShellRoot {
     Search { id: searchApplet }
     Clipboard { id: clipboardApplet }
     WallpaperSwitcher { id: wallpaperApplet }
+    ScreenshotPopup { id: screenshotApplet }
     Dashboard { id: dashboardApplet }
     ExpandedClock { id: expandedClockApplet }
     WindowSwitcher { id: windowSwitcherApplet }
