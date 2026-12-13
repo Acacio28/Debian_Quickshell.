@@ -1,0 +1,266 @@
+/* ══════════════════════════════════════════════════════
+ *   BRUTEON NEO-BRUTALISM — waybar (tanpa quickshell)
+ *   Tiga pill gelap + border tebal + shadow keras + keycap
+ *   Palet statis Bruteon:
+ *     pill/keycap : #1b2023
+ *     border      : #050403
+ *     hover       : #282c2e
+ *     teks        : #dee3e6  (redup: rgba 0.5)
+ *     keycap warna: peach #ffb77a · rose #ffb4ab · mint #c3cb97
+ * ══════════════════════════════════════════════════════ */
+
+* {
+    margin: 1px;
+    padding: 0px;
+    border: none;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+/* ── BAR (transparan, pill melayang) ─────────────── */
+window#waybar {
+    background: transparent;
+    color: #dee3e6;
+}
+
+/* ── TIGA PILL (kiri / tengah / kanan) ───────────── */
+#left,
+#center,
+#right {
+    background: #1b2023;
+    border: 2px solid #050403;
+    border-radius: 14px;
+    padding: 2px 6px;
+    margin: 0 4px;
+}
+
+/* ── MODUL DI DALAM PILL ─────────────────────────── */
+#battery,
+#custom-swaync,
+#tray,
+#backlight,
+#pulseaudio,
+#clock,
+#taskbar,
+#custom-nix,
+#network,
+#bluetooth,
+#custom-cava,
+#workspaces {
+    background: transparent;
+    color: #dee3e6;
+    padding: 6px 10px;
+    margin: 4px 2px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+}
+
+/* ── HOVER (keycap muncul) ───────────────────────── */
+#backlight:hover,
+#pulseaudio:hover,
+#tray:hover,
+#custom-nix:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-cava:hover {
+    background: #282c2e;
+    border: 2px solid #050403;
+    color: #dee3e6;
+}
+
+/* ── CLOCK (keycap, peach saat hover) ────────────── */
+#clock {
+    border: 2px solid #050403;
+    box-shadow: 3px 3px 0 0 #050403;
+    background: #1b2023;
+}
+#clock:hover {
+    background: #ffb77a;
+    color: #19120c;
+    border: 2px solid #050403;
+}
+
+/* ── BELL / NOTIFIKASI (keycap rose) ─────────────── */
+#custom-swaync {
+    background: #ffb4ab;
+    color: #19120c;
+    border: 2px solid #050403;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 0 #050403;
+}
+#custom-swaync:hover {
+    background: #ff9d94;
+    color: #19120c;
+}
+
+/* ── BATERAI (keycap peach) ──────────────────────── */
+#battery {
+    background: #ffb77a;
+    color: #19120c;
+    border: 2px solid #050403;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 0 #050403;
+}
+#battery.charging {
+    background: #c3cb97;
+}
+#battery.warning:not(.charging) {
+    background: #e3c0a5;
+}
+#battery.critical:not(.charging) {
+    background: #ffb4ab;
+    animation: blink 0.6s linear infinite alternate;
+}
+
+/* ── WORKSPACES (angka, active = keycap peach) ───── */
+#workspaces {
+    padding: 4px 6px;
+}
+#workspaces button {
+    padding: 2px 8px;
+    margin: 2px 3px;
+    min-width: 22px;
+    min-height: 22px;
+    background: transparent;
+    color: rgba(222, 227, 230, 0.5);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.15s ease;
+}
+#workspaces button.occupied {
+    color: rgba(222, 227, 230, 0.9);
+}
+#workspaces button:hover {
+    background: #282c2e;
+    border: 2px solid #050403;
+    color: #dee3e6;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    background: #ffb77a;
+    color: #19120c;
+    border: 2px solid #050403;
+    box-shadow: 2px 2px 0 0 #050403;
+}
+#workspaces button.active:hover {
+    background: #ffb77a;
+    color: #19120c;
+}
+#workspaces button.urgent {
+    background: #ffb4ab;
+    color: #19120c;
+    border: 2px solid #050403;
+}
+
+/* ── TASKBAR ─────────────────────────────────────── */
+#taskbar {
+    padding: 2px 4px;
+}
+#taskbar button {
+    padding: 4px 8px;
+    margin: 0 3px;
+    background: transparent;
+    color: #dee3e6;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+}
+#taskbar button:hover {
+    background: #282c2e;
+    border: 2px solid #050403;
+}
+#taskbar button.active {
+    background: #ffb77a;
+    color: #19120c;
+    border: 2px solid #050403;
+    box-shadow: 2px 2px 0 0 #050403;
+}
+/* hilang saat tidak ada window terbuka */
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ── STATUS MODUL ────────────────────────────────── */
+#network.disconnected {
+    color: #ffb4ab;
+}
+#pulseaudio.muted {
+    color: #85736b;
+}
+
+/* ── CAVA (warna dari pango markup wallust) ──────── */
+#custom-cava {
+    background: transparent;
+    border: none;
+    padding: 4px 10px;
+    letter-spacing: -1px;
+    font-size: 11px;
+}
+#custom-cava.silent {
+    color: transparent;
+}
+
+/* ── TRAY ────────────────────────────────────────── */
+#tray {
+    padding: 4px 6px;
+}
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+/* ── TOOLTIP ─────────────────────────────────────── */
+tooltip {
+    background: #1b2023;
+    border: 2px solid #050403;
+    border-radius: 10px;
+    padding: 10px;
+}
+tooltip label {
+    color: #dee3e6;
+    padding: 2px 6px;
+}
+
+/* ── KALENDER CLOCK ──────────────────────────────── */
+#clock calendar {
+    background: #1b2023;
+    color: #dee3e6;
+    border: 2px solid #050403;
+    border-radius: 10px;
+    padding: 8px;
+}
+#clock calendar:selected {
+    background: #ffb77a;
+    color: #19120c;
+    border-radius: 100px;
+}
+#clock calendar.header {
+    color: #ffb77a;
+    font-weight: bold;
+    border: none;
+}
+#clock calendar.button {
+    color: #c3cb97;
+    border-radius: 100px;
+}
+#clock calendar.button:hover {
+    background: #282c2e;
+}
+#clock calendar.highlight {
+    color: #ffb77a;
+}
+#clock calendar:indeterminate {
+    color: #85736b;
+}
+
+/* ── BLINK (baterai kritis) ──────────────────────── */
+@keyframes blink {
+    to { opacity: 0.35; }
+}
