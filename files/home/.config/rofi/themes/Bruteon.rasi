@@ -1,0 +1,270 @@
+/* ---- Bruteon neo-brutalism for rofi ---- */
+/* Chrome gelap Bruteon (seperti panel quickshell): border tebal,
+   shadow keras, radius keycap, JetBrainsMono.
+   Aksen warna dinamis dari wallust (ikut wallpaper). */
+
+/* ---- Configuration ---- */
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               " apps";
+    display-run:                " term";
+    display-filebrowser:        " files";
+    display-window:             " window";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+    font:                       "JetBrainsMono Nerd Font Bold 13";
+}
+
+/* ---- Load wallust colors (dynamic accent) ---- */
+@theme "~/.config/rofi/wallust/colors-rofi.rasi"
+
+/* ---- Bruteon tokens ---- */
+* {
+    bg:                         #161110;
+    bg-alt:                     #1f1815;
+    well:                       #0d0a09;
+    fg:                         #efdfd6;
+    muted:                      #85736b;
+    line:                       #050403;
+    accent:                     @color12;
+    accent-ink:                 #0f1416;
+    urgent-c:                   #ffb4ab;
+
+    background:                 @bg;
+    foreground:                 @fg;
+    border-color:               @line;
+    selected:                   @accent;
+    active:                     @color11;
+    urgent:                     @urgent-c;
+    text-selected:              @accent-ink;
+    text-color:                 @fg;
+    background-alt:             @bg-alt;
+}
+
+/* ---- Window ---- */
+window {
+    enabled:                    true;
+    fullscreen:                 false;
+    transparency:               "real";
+    cursor:                     "default";
+    spacing:                    0px;
+    location:                   center;
+    anchor:                     center;
+    width:                      44%;
+    border:                     2px;
+    border-radius:              10px;
+    border-color:               @line;
+    background-color:           @bg;
+}
+
+/* ---- Main box ---- */
+mainbox {
+    padding:                    14px;
+    enabled:                    true;
+    orientation:                vertical;
+    children:                   [ "inputbar", "listbox" ];
+    background-color:           transparent;
+}
+
+/* ---- Inputbar (search field keycap) ---- */
+inputbar {
+    enabled:                    true;
+    padding:                    8px 12px;
+    margin:                     0px 0px 12px 0px;
+    background-color:           @well;
+    border:                     2px;
+    border-radius:              8px;
+    border-color:               @line;
+    orientation:                horizontal;
+    children:                   [ "prompt", "entry", "dummy", "mode-switcher" ];
+}
+
+/* ---- Prompt ---- */
+prompt {
+    enabled:                    true;
+    padding:                    0px 8px 0px 0px;
+    background-color:           transparent;
+    text-color:                 @accent;
+}
+
+/* ---- Entry ---- */
+entry {
+    enabled:                    true;
+    expand:                     true;
+    width:                      20%;
+    padding:                    6px 8px;
+    border-radius:              6px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    cursor:                     text;
+    placeholder:                " search...";
+    placeholder-color:          @muted;
+}
+
+/* ---- Dummy (push mode-switcher right) ---- */
+dummy {
+    expand:                     true;
+    background-color:           transparent;
+}
+
+/* ---- Mode switcher (keycaps) ---- */
+mode-switcher {
+    enabled:                    true;
+    spacing:                    8px;
+    background-color:           transparent;
+}
+button {
+    width:                      8%;
+    padding:                    8px;
+    border-radius:              6px;
+    background-color:           @bg-alt;
+    border:                     2px;
+    border-color:               @line;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+button selected {
+    background-color:           @selected;
+    text-color:                 @text-selected;
+}
+
+/* ---- Listbox ---- */
+listbox {
+    spacing:                    10px;
+    padding:                    10px;
+    background-color:           transparent;
+    orientation:                vertical;
+    children:                   [ "message", "listview" ];
+}
+
+/* ---- Listview ---- */
+listview {
+    enabled:                    true;
+    columns:                    5;
+    lines:                      5;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  true;
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    10px;
+    background-color:           transparent;
+    margin:                     0px;
+    text-color:                 @fg;
+    border:                     0px;
+}
+
+/* ---- Scrollbar ---- */
+scrollbar {
+    border:                     0px;
+    border-radius:              10px;
+    border-color:               @line;
+    handle-color:               @accent;
+    handle-width:               6px;
+    padding:                    0;
+}
+
+/* ---- Elements (keycap grid) ---- */
+element {
+    enabled:                    true;
+    orientation:                vertical;
+    padding:                    10px;
+    spacing:                    6px;
+    border-radius:              8px;
+    background-color:           transparent;
+    border:                     2px;
+    border-color:               transparent;
+    cursor:                     pointer;
+}
+
+element normal.normal {
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+element normal.urgent {
+    background-color:           transparent;
+    text-color:                 @urgent-c;
+}
+element normal.active {
+    background-color:           transparent;
+    text-color:                 @active;
+}
+
+element selected.normal {
+    background-color:           @selected;
+    text-color:                 @text-selected;
+    border:                     2px;
+    border-color:               @line;
+    border-radius:              8px;
+}
+element selected.urgent {
+    background-color:           @urgent;
+    text-color:                 @text-selected;
+    border:                     2px;
+    border-color:               @line;
+}
+element selected.active {
+    background-color:           @active;
+    text-color:                 @text-selected;
+    border:                     2px;
+    border-color:               @line;
+}
+
+element alternate.normal {
+    background-color:           transparent;
+    text-color:                 inherit;
+}
+element alternate.urgent {
+    background-color:           transparent;
+    text-color:                 inherit;
+}
+element alternate.active {
+    background-color:           transparent;
+    text-color:                 inherit;
+}
+
+element-icon {
+    size:                       40px;
+    background-color:           transparent;
+    text-color:                 inherit;
+    cursor:                     inherit;
+}
+element-text {
+    font:                       "JetBrainsMono Nerd Font SemiBold 12";
+    background-color:           transparent;
+    text-color:                 inherit;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}
+
+/* ---- Message ---- */
+message {
+    background-color:           transparent;
+    border:                     0px;
+}
+textbox {
+    margin:                     10px 0px 0px 0px;
+    padding:                    10px;
+    border-radius:              8px;
+    background-color:           @bg-alt;
+    border:                     2px;
+    border-color:               @line;
+    text-color:                 @fg;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}
+error-message {
+    padding:                    12px;
+    border-radius:              8px;
+    background-color:           @bg;
+    border:                     2px;
+    border-color:               @urgent-c;
+    text-color:                 @urgent-c;
+}
