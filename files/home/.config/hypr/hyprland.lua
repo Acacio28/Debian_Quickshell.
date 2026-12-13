@@ -191,6 +191,8 @@ if hl.plugin and hl.plugin.hyprbars then
 end
 
 -- Hyprexpo overview (smaller thumbnails)
+hl.bind("SUPER + A", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expo toggle"))
+
 if hl.plugin and hl.plugin.hyprexpo then
     hl.config({
         plugin = {
