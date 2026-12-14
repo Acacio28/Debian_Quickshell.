@@ -1,6 +1,7 @@
 # Matugen Config
 [config]
 reload_apps = true
+prefer = "saturation"
 
 [templates.hyprland]
 input_path = '~/.config/matugen/templates/colors.conf'
@@ -48,3 +49,7 @@ output_path = '~/.cache/matugen/variants/dark/starship.toml'
 [templates.nvim_bruteon_dark]
 input_path = '~/.config/matugen/templates/dark/nvim_template.lua'
 output_path = '~/.cache/matugen/variants/dark/nvim.lua'
+
+[templates.waybar_bruteon]
+input_path = '~/.config/matugen/templates/waybar.css'
+output_path = '~/.config/waybar/matugen/colors.css'

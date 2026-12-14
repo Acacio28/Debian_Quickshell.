@@ -1,0 +1,13 @@
+/* Bruteon tokens untuk waybar — dirender matugen dari wallpaper */
+/* Mapping sama persis dengan templates/quickshell.json (warna bar Bruteon) */
+
+@define-color bt_surface #171216;
+@define-color bt_surface_container #241e23;
+@define-color bt_surface_variant #4d444b;
+@define-color bt_text #ebdfe6;
+@define-color bt_muted #d0c3cc;
+@define-color bt_outline #998d96;
+@define-color bt_peach #eeb4ea;
+@define-color bt_rose #ffb4ab;
+@define-color bt_mint #f6b8ab;
+@define-color bt_lavender #d8bfd4;

@@ -11,27 +11,36 @@
         "orientation": "horizontal",
         "modules": [
             "battery",
-            "custom/swaync",
-            "tray",
-            "backlight",
-            "pulseaudio",
-            "clock"
+            "hyprland/workspaces",
+            "wlr/taskbar"
         ]
     },
 
     "group/center": {
         "orientation": "horizontal",
-        "modules": [ "hyprland/workspaces" ]
+        "modules": [
+            "clock"
+        ]
     },
 
     "group/right": {
         "orientation": "horizontal",
         "modules": [
-            "wlr/taskbar",
-            "custom/nix",
+            "group/status",
+            "custom/cava",
+            "custom/swaync"
+        ]
+    },
+
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": [
+            "tray",
+            "backlight",
+            "pulseaudio",
             "network",
             "bluetooth",
-            "custom/cava"
+            "custom/nix"
         ]
     },
 
