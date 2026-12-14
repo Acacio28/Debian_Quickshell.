@@ -7,72 +7,26 @@ import "./applets"
 import "./services"
 import "./components"
 
+// ══════════════════════════════════════════════════════
+//  Bruteon BAR ONLY — tanpa shell penuh
+//  Hanya Bar + applet yang dirujuk langsung dari bar.
+//  Sisanya (lockscreen, dashboard, wallpaper switcher,
+//  search, clipboard, screenshot, nowplaying, settings,
+//  window switcher, WallReveal) TIDAK dimuat — pakai
+//  Hyprland/rofi/swaync untuk itu.
+//  Full version: shell-full.qml
+// ══════════════════════════════════════════════════════
 ShellRoot {
     id: root
 
-    // Toggles
-    Instantiator {
-        model: [
-            { name: "power", description: "Toggle Power Menu", flag: "powerOpen" },
-            { name: "wifi", description: "Toggle Wifi Applet", flag: "wifiOpen" },
-            { name: "bluetooth", description: "Toggle Bluetooth Applet", flag: "bluetoothOpen" },
-            { name: "search", description: "Toggle App Search", flag: "searchOpen" },
-            { name: "wallpaper", description: "Toggle Wallpaper Switcher", flag: "wallpaperOpen" },
-            { name: "clipboard", description: "Toggle Clipboard Manager", flag: "clipboardOpen" },
-            { name: "dashboard", description: "Toggle Dashboard", flag: "dashboardOpen" },
-            { name: "tasks", description: "Toggle Tasks", flag: "tasksOpen" },
-            { name: "notifications", description: "Toggle Notifications", flag: "notificationsOpen" },
-            { name: "clock", description: "Toggle Calendar Clock", flag: "clockOpen" },
-            { name: "nowplaying", description: "Toggle Fullscreen Player", flag: "nowPlayingOpen" },
-            { name: "settings", description: "Toggle Settings", flag: "settingsOpen" }
-        ]
-
-        delegate: GlobalShortcut {
-            required property var modelData
-            name: modelData.name
-            description: modelData.description
-            onPressed: AppState[modelData.flag] = !AppState[modelData.flag]
-        }
-    }
-
-    // Lock
-    GlobalShortcut {
-        name: "lock"
-        description: "Lock Screen"
-        onPressed: AppState.lockOpen = true
-    }
-
-    // Switcher
-    GlobalShortcut {
-        name: "switcher"
-        description: "Toggle Window Switcher"
-        onPressed: {
-            if (!AppState.switcherOpen) {
-                AppState.switcherOpen = true;
-            } else {
-                windowSwitcherApplet.cycleNext();
-            }
-        }
-    }
-
-    // Bar
+    // ── Bar ───────────────────────────────────────────
     Bar { id: bar }
-    WallReveal {}
 
-    // Applets
-    Lockscreen { id: lockscreenApplet }
+    // ── Applet yang dibuka dari tombol bar ────────────
+    Powermenu { id: powermenuApplet }
     Bluetooth { id: bluetoothApplet }
     Wifi { id: wifiApplet }
-    Powermenu { id: powermenuApplet }
     Tasks { id: tasksApplet }
     Notifications { id: notifsApplet }
-    Search { id: searchApplet }
-    Clipboard { id: clipboardApplet }
-    WallpaperSwitcher { id: wallpaperApplet }
-    ScreenshotPopup { id: screenshotApplet }
-    Dashboard { id: dashboardApplet }
     ExpandedClock { id: expandedClockApplet }
-    WindowSwitcher { id: windowSwitcherApplet }
-    NowPlaying { id: nowPlayingApplet }
-    SettingsPanel { id: settingsApplet }
 }
