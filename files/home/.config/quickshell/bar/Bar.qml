@@ -178,6 +178,19 @@ ShellRoot {
                     anchors.centerIn: parent
                     spacing: Theme.spLg
 
+                    // Debian logo
+                    KeycapButton {
+                        width: 32; height: 28
+                        anchors.verticalCenter: parent.verticalCenter
+                        radius: Theme.rChip
+                        shadowOffset: 3
+                        icon: ""
+                        iconSize: 15
+                        color: "#d70a53"
+                        hoverColor: "#e8255f"
+                        pressedColor: "#b8164a"
+                    }
+
                     // Power
                     KeycapButton {
                         id: powerSocket
