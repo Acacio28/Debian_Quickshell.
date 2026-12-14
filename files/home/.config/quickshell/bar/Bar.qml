@@ -602,6 +602,70 @@ ShellRoot {
                         }
                     }
 
+                    // Cava
+                    Item {
+                        id: cavaSocket
+                        height: 28
+                        width: cavaVisible ? cavaLayout.width + 18 : 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        clip: true
+
+                        // Hanya tampil saat musik diputar (bars datar saat idle)
+                        readonly property bool cavaVisible: Settings.visualizer && MediaService.isPlaying
+
+                        Behavior on width {
+                            NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutCubic }
+                        }
+
+                        KeycapShadow {
+                            offset: 3
+                            radius: Theme.rChip
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: Theme.rChip
+                            color: Theme.base
+                            border.color: Theme.line
+                            border.width: 1.5
+
+                            Row {
+                                id: cavaLayout
+                                anchors.centerIn: parent
+                                spacing: 2
+
+                                // 12 bar — sampling dari 20 bar MediaService
+                                Repeater {
+                                    model: 12
+                                    delegate: Rectangle {
+                                        required property int index
+                                        readonly property real v: {
+                                            var bars = MediaService.barHeights;
+                                            var i = Math.floor(index * bars.length / 12);
+                                            var x = Math.max(0, Math.min(1, bars[i] || 0));
+                                            return x;
+                                        }
+                                        width: 3
+                                        height: 3 + Math.round(v * 17)
+                                        radius: 1.5
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        color: Theme.mint
+                                        Behavior on height {
+                                            NumberAnimation { duration: Theme.durInstant }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Aktifkan pipeline cava di MediaService selama Bar hidup
+                    Binding {
+                        target: MediaService
+                        property: "barVisualizer"
+                        value: true
+                    }
+
                     // Notifications
                     KeycapButton {
                         id: bellSocket

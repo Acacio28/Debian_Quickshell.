@@ -133,7 +133,8 @@ Singleton {
     readonly property var flatBars: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     property bool dashboardVisualizer: false
     property bool islandVisualizer: false
-    readonly property bool visualizerWanted: Settings.visualizer && (dashboardVisualizer || islandVisualizer || AppState.nowPlayingOpen)
+    property bool barVisualizer: false
+    readonly property bool visualizerWanted: Settings.visualizer && (dashboardVisualizer || islandVisualizer || barVisualizer || AppState.nowPlayingOpen)
     property bool visualizerWarm: false
     property var barHeights: flatBars
     property var targetBars: flatBars
