@@ -8,14 +8,7 @@ $directory\
 [](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})\
 $git_branch\
 $git_status\
-[](fg:{{colors.tertiary.default.hex}} bg:{{colors.primary_container.default.hex}})\
-$nodejs\
-$rust\
-$golang\
-$php\
-[](fg:{{colors.primary_container.default.hex}} bg:{{colors.surface_container.default.hex}})\
-$time\
-[](fg:{{colors.surface_container.default.hex}})\
+[](fg:{{colors.tertiary.default.hex}})\
 \n$character"""
 
 add_newline = true
@@ -40,23 +33,3 @@ format = '[[ $symbol $branch ](fg:{{colors.secondary.default.hex}} bg:{{colors.t
 [git_status]
 style = "bg:{{colors.primary_container.default.hex}}"
 format = '[[($all_status$ahead_behind )](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
-
-[nodejs]
-symbol = ""
-style = "bg:{{colors.primary_container.default.hex}}"
-format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
-
-[rust]
-symbol = ""
-style = "bg:{{colors.primary_container.default.hex}}"
-format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
-
-[golang]
-symbol = ""
-style = "bg:{{colors.primary_container.default.hex}}"
-format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
-
-[php]
-symbol = ""
-style = "bg:{{colors.primary_container.default.hex}}"
-format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
