@@ -1,0 +1,62 @@
+# Starship — powerline "acacio" (format dari dotfiles user)
+# Warna dirender matugen dari wallpaper (gradient primary -> surface_container)
+format = """
+[░▒▓](fg:#efb4e9)\
+[󰣚 acacio 󱄛 ](bg:#efb4e9 fg:#4b1f4b)\
+[](bg:#d9bfd3 fg:#efb4e9)\
+$directory\
+[](fg:#d9bfd3 bg:#f6b8aa)\
+$git_branch\
+$git_status\
+[](fg:#f6b8aa bg:#643663)\
+$nodejs\
+$rust\
+$golang\
+$php\
+[](fg:#643663 bg:#241e23)\
+$time\
+[](fg:#241e23)\
+\n$character"""
+
+add_newline = true
+
+[directory]
+style = "fg:#ebdfe6 bg:#d9bfd3"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:#643663"
+format = '[[ $symbol $branch ](fg:#d9bfd3 bg:#f6b8aa)]($style)'
+
+[git_status]
+style = "bg:#643663"
+format = '[[($all_status$ahead_behind )](fg:#d9bfd3 bg:#f6b8aa)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#643663"
+format = '[[ $symbol ($version) ](fg:#d9bfd3 bg:#f6b8aa)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#643663"
+format = '[[ $symbol ($version) ](fg:#d9bfd3 bg:#f6b8aa)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#643663"
+format = '[[ $symbol ($version) ](fg:#d9bfd3 bg:#f6b8aa)]($style)'
+
+[php]
+symbol = ""
+style = "bg:#643663"
+format = '[[ $symbol ($version) ](fg:#d9bfd3 bg:#f6b8aa)]($style)'

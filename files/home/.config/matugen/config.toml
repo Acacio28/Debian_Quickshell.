@@ -53,3 +53,8 @@ output_path = '~/.cache/matugen/variants/dark/nvim.lua'
 [templates.waybar_bruteon]
 input_path = '~/.config/matugen/templates/waybar.css'
 output_path = '~/.config/waybar/matugen/colors.css'
+
+# Starship milik user (powerline acacio) — warna ikut wallpaper
+[templates.starship_acacio]
+input_path = '~/.config/matugen/templates/starship-acacio.toml'
+output_path = '~/.config/starship.toml'

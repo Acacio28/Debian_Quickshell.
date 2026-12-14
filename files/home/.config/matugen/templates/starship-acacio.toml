@@ -1,0 +1,62 @@
+# Starship — powerline "acacio" (format dari dotfiles user)
+# Warna dirender matugen dari wallpaper (gradient primary -> surface_container)
+format = """
+[░▒▓](fg:{{colors.primary.default.hex}})\
+[󰣚 acacio 󱄛 ](bg:{{colors.primary.default.hex}} fg:{{colors.on_primary.default.hex}})\
+[](bg:{{colors.secondary.default.hex}} fg:{{colors.primary.default.hex}})\
+$directory\
+[](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})\
+$git_branch\
+$git_status\
+[](fg:{{colors.tertiary.default.hex}} bg:{{colors.primary_container.default.hex}})\
+$nodejs\
+$rust\
+$golang\
+$php\
+[](fg:{{colors.primary_container.default.hex}} bg:{{colors.surface_container.default.hex}})\
+$time\
+[](fg:{{colors.surface_container.default.hex}})\
+\n$character"""
+
+add_newline = true
+
+[directory]
+style = "fg:{{colors.on_surface.default.hex}} bg:{{colors.secondary.default.hex}}"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[ $symbol $branch ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
+
+[git_status]
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[($all_status$ahead_behind )](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
+
+[rust]
+symbol = ""
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
+
+[golang]
+symbol = ""
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
+
+[php]
+symbol = ""
+style = "bg:{{colors.primary_container.default.hex}}"
+format = '[[ $symbol ($version) ](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})]($style)'
