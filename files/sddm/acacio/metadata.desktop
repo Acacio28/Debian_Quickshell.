@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=Acacio
+Description=Acacio neo-brutalist theme
+Type=sddm-theme
+Screenshot=preview.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

@@ -3,8 +3,8 @@ import colorsys, fcntl, json, os, subprocess, sys
 
 HOME = os.path.expanduser("~")
 Q = os.path.join(HOME, ".config/quickshell")
-LIVE = "/var/lib/bruteon"
-REPO = os.path.join(HOME, "GitHub/qylock/themes/bruteon")
+LIVE = "/var/lib/acacio"
+REPO = os.path.join(HOME, "GitHub/qylock/themes/acacio")
 
 
 def target():

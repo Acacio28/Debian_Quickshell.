@@ -79,7 +79,7 @@ sudo ln -sf ~/.cargo/bin/awww{,-daemon} /usr/local/bin/
 files/
   wallpaper              # wallpaper default
   color_index            # indeks warna sumber untuk matugen
-  sddm/                  # theme login SDDM Bruteon
+  sddm/                  # theme login SDDM (bruteon lama + acacio; acacio: keyboard virtual hanya saat diklik)
   home/                  # dit-copy ke ~/
     .config/             # quickshell, hypr, matugen, alacritty, fish, mpd, nvim, ...
     .local/bin/          # fetch, screenshot.sh, hypr-record*.sh
