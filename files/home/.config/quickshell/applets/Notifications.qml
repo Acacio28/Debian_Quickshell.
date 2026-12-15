@@ -241,7 +241,9 @@ ShellRoot {
 
         implicitWidth: 380
         color: "transparent"
-        exclusionMode: ExclusionMode.Normal
+        // Ignore: jangan ikut menghitung exclusive zone — posisi kartu
+        // dikontrol penuh via topMargin supaya menempel presisi ke bar
+        exclusionMode: ExclusionMode.Ignore
 
         mask: Region {
             item: notifList.count > 0 && notifList.visible ? notifList : null
@@ -255,8 +257,11 @@ ShellRoot {
             spacing: Theme.spMd
             anchors.top: parent.top
             anchors.right: parent.right
-            anchors.topMargin: Theme.spMd
-            anchors.rightMargin: Theme.spMd
+            // Panel turun dari bar: window mulai y=0 (exclusion Ignore),
+            // offset render → topMargin 41 = kartu top y≈50, menimpa 1-2px
+            // border bawah bar (visual bottom ~51) → nol celah, sejajar kanan
+            anchors.topMargin: 41
+            anchors.rightMargin: 20
 
             model: notifServer.trackedNotifications
             interactive: false
@@ -338,6 +343,9 @@ ShellRoot {
                     height: parent.height - notifWrapper.stackDepth * 6
                     Behavior on height { NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutCubic } }
                     radius: Theme.rCard
+                    // Panel turun: sudut atas lurus supaya menyambung dengan bar
+                    topLeftRadius: 0
+                    topRightRadius: 0
                     clip: true
                     color: Theme.base
                     border.color: Theme.line
