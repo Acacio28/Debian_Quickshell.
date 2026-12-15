@@ -43,7 +43,7 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(scriptsDir .. "/Hyprsunset.sh toggle"
 
 hl.bind(mainMod .. " + SHIFT + M",    hl.dsp.exec_cmd(UserScripts .. "/RofiBeats.sh"))
 hl.bind(mainMod .. " + ALT + K",      hl.dsp.exec_cmd(scriptsDir .. "/VirtualKeyboard.sh"))
-hl.bind(mainMod .. " + W",            hl.dsp.exec_cmd(UserScripts .. "/WallpaperSelect.sh"))
+hl.bind(mainMod .. " + W",            hl.dsp.exec_cmd("$HOME/.local/bin/cardpaper"))
 hl.bind(mainMod .. " + SHIFT + W",    hl.dsp.exec_cmd(UserScripts .. "/WallpaperEffects.sh"))
 hl.bind(mainMod .. " + R",            hl.dsp.exec_cmd(UserScripts .. "/WallpaperRandom.sh"))
 hl.bind(mainMod .. " + CTRL + O",     hl.dsp.exec_cmd("hyprctl setprop active opaque toggle"))
