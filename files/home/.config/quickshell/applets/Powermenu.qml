@@ -172,7 +172,9 @@ ShellRoot {
 
                         function runSelected(cmd) {
                             if (cmd === "lock") {
-                                AppState.lockOpen = true;
+                                // Lockscreen applet dibuang dari shell bar-only —
+                                // langsung jalankan rantai lock yang sama dengan Ctrl+Alt+L
+                                Quickshell.execDetached(["sh", "-c", "$HOME/.config/hypr/scripts/LockScreen.sh"]);
                                 root.closeApplet();
                             } else {
                                 Quickshell.execDetached(["sh", "-c", cmd]);
